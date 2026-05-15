@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brat Generator Pro - Maserwinbobo</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #ffffff;
+            --accent: #00ff88; /* Hijau Neon */
+            --bg: #050505;
+            --card-bg: rgba(255, 255, 255, 0.05);
+        }
+
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg);
+            /* Background dekoratif halus */
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(0, 255, 136, 0.03) 0%, transparent 20%),
+                radial-gradient(circle at 90% 80%, rgba(255, 255, 255, 0.03) 0%, transparent 20%);
+            color: white;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 450px;
+            text-align: center;
+            padding-bottom: 80px; /* Ruang untuk footer */
+        }
+
+        /* Header Style */
+        .brand-box h1 {
+            font-size: 4.5rem;
+            font-weight: 800;
+            margin: 0;
+            letter-spacing: -5px;
+            background: linear-gradient(to bottom, #fff 50%, #444 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .tagline {
+            color: var(--accent);
+            font-size: 0.7rem;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            margin-bottom: 40px;
+            font-weight: 600;
+            opacity: 0.8;
+        }
+
+        /* Input Search Style */
+        .search-container {
+            position: relative;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 8px;
+            border-radius: 24px;
+            display: flex;
+            backdrop-filter: blur(15px);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .search-container:focus-within {
+            border-color: var(--accent);
+            background: rgba(255, 255, 255, 0.05);
+            box-shadow: 0 0 30px rgba(0, 255, 136, 0.1);
+            transform: scale(1.02);
+        }
+
+        .search-container input {
+            flex: 1;
+            background: transparent;
+            border: none;
+            color: white;
+            padding: 15px 20px;
+            font-size: 1rem;
+            outline: none;
+        }
+
+        .search-container button {
+            background: var(--primary);
+            color: black;
+            border: none;
+            padding: 0 25px;
+            border-radius: 18px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .search-container button:hover {
+            background: var(--accent);
+            box-shadow: 0 0 15px var(--accent);
+        }
+
+        /* Result Section */
+        #resultWrapper {
+            margin-top: 40px;
+            display: none;
+            animation: slideUp 0.8s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        .sticker-card {
+            background: var(--card-bg);
+            padding: 25px;
+            border-radius: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            display: inline-block;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+        }
+
+        #bratImg {
+            width: 250px;
+            height: 250px;
+            border-radius: 15px;
+            display: block;
+        }
+
+        .btn-send {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            background: #25D366;
+            color: white;
+            text-decoration: none;
+            margin-top: 25px;
+            padding: 18px;
+            border-radius: 20px;
+            font-weight: 800;
+            font-size: 0.9rem;
+            transition: 0.3s;
+            box-shadow: 0 10px 20px rgba(37, 211, 102, 0.2);
+        }
+
+        .btn-send:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 25px rgba(37, 211, 102, 0.3);
+        }
+
+        /* Loading Dots */
+        #loader {
+            display: none;
+            margin-top: 40px;
+        }
+
+        .dots {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .dots div {
+            width: 10px;
+            height: 10px;
+            background: var(--accent);
+            border-radius: 50%;
+            animation: bounce 0.5s infinite alternate;
+        }
+
+        .dots div:nth-child(2) { animation-delay: 0.1s; }
+        .dots div:nth-child(3) { animation-delay: 0.2s; }
+
+        /* Credits Footer */
+        .credits {
+            position: fixed;
+            bottom: 30px;
+            font-size: 0.7rem;
+            color: rgba(255, 255, 255, 0.2);
+            text-decoration: none;
+            letter-spacing: 2px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .credits span {
+            color: rgba(255, 255, 255, 0.5);
+            font-weight: 800;
+        }
+
+        .credits:hover {
+            color: var(--accent);
+        }
+
+        /* Animations */
+        @keyframes bounce {
+            to { transform: translateY(-12px); opacity: 0.4; }
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Mobile Adjustments */
+        @media (max-width: 480px) {
+            .brand-box h1 { font-size: 3.5rem; }
+            #bratImg { width: 200px; height: 200px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="brand-box">
+            <h1>brat.</h1>
+            <div class="tagline">By Maserwinbobo</div>
+        </div>
+
+        <div class="search-container">
+            <input type="text" id="userInput" placeholder="Ketik sesuatu (e.g. halo --gif)" autocomplete="off">
+            <button id="btnGen">BUAT</button>
+        </div>
+
+        <div id="loader">
+            <div class="dots"><div></div><div></div><div></div></div>
+            <p style="font-size: 0.75rem; color: #555; margin-top: 15px; font-weight: 600;">GENERATING STICKER...</p>
+        </div>
+
+        <div id="resultWrapper">
+            <div class="sticker-card">
+                <img id="bratImg" src="" alt="Brat Result">
+            </div>
+            
+            <a href="#" id="waLink" class="btn-send">
+                <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.417-.003 6.557-5.338 11.892-11.893 11.892-1.997-.001-3.951-.5-5.688-1.448l-6.305 1.652zm6.599-3.835c1.52.909 3.299 1.389 5.111 1.39h.005c5.427 0 9.843-4.415 9.845-9.843.002-2.631-1.023-5.102-2.886-6.968-1.864-1.865-4.336-2.89-6.97-2.891-5.429 0-9.844 4.415-9.846 9.845-.001 1.913.547 3.776 1.587 5.389l-1.013 3.705 3.801-.995c.001 0 .001 0 0 0zm12.567-7.113c-.33-.164-1.953-.964-2.254-1.074-.3-.109-.519-.164-.738.164-.219.329-.848 1.074-1.039 1.293-.191.219-.382.246-.712.082-.33-.164-1.392-.512-2.651-1.635-1.011-.901-1.693-2.013-1.892-2.342-.198-.329-.021-.507.144-.671.148-.147.33-.384.495-.575.165-.191.219-.329.328-.548.11-.219.055-.411-.027-.575-.082-.164-.738-1.782-1.011-2.44-.266-.64-.537-.553-.738-.563-.191-.01-.41-.011-.629-.011-.219 0-.574.082-.875.411-.3.329-1.148 1.123-1.148 2.738 0 1.614 1.175 3.178 1.339 3.397.164.219 2.312 3.53 5.598 4.95.781.338 1.391.54 1.866.691.785.249 1.5.214 2.065.129.63-.095 1.954-.799 2.226-1.571.274-.773.274-1.436.192-1.571-.082-.137-.3-.219-.63-.383z"/></svg>
+                KIRIM KE WHATSAPP
+            </a>
+        </div>
+    </div>
+
+    <a href="#" class="credits">
+        MADE BY <span>MASERWINBOBO</span>
+    </a>
+
+    <script>
+        const input = document.getElementById('userInput');
+        const btn = document.getElementById('btnGen');
+        const resultWrapper = document.getElementById('resultWrapper');
+        const bratImg = document.getElementById('bratImg');
+        const waLink = document.getElementById('waLink');
+        const loader = document.getElementById('loader');
+
+        btn.addEventListener('click', () => {
+            const val = input.value.trim();
+            if (!val) return;
+
+            // Logika Parsing
+            const args = val.split(' ');
+            const textParts = args.filter(a => !a.startsWith('--'));
+            const isAnimated = args.includes('--gif');
+            const delayArg = args.find(a => a.startsWith('--delay='));
+            const delay = delayArg ? delayArg.split('=')[1] : 500;
+            
+            const text = textParts.join(' ');
+            
+            // Atribusi Metadata
+            const packName = "Brat Sticker";
+            const author = "maserwinbobo";
+
+            // Tampilkan Loading
+            loader.style.display = 'block';
+            resultWrapper.style.display = 'none';
+
+            // URL API
+            const apiUrl = `https://api.siputzx.my.id/api/m/brat?text=${encodeURIComponent(text)}&isAnimated=${isAnimated}&delay=${delay}&name=${encodeURIComponent(packName)}&author=${encodeURIComponent(author)}`;
+
+            // Gunakan Image object untuk preload agar tidak berkedip
+            const tempImg = new Image();
+            tempImg.src = apiUrl;
+
+            tempImg.onload = () => {
+                bratImg.src = apiUrl;
+                
+                // Pesan WhatsApp dengan link gambar agar bisa langsung disimpan/dilihat
+                const waMessage = `Cek stiker brat keren buatan maserwinbobo ini: ${apiUrl}`;
+                waLink.href = `https://wa.me/?text=${encodeURIComponent(waMessage)}`;
+                
+                loader.style.display = 'none';
+                resultWrapper.style.display = 'block';
+            };
+            
+            tempImg.onerror = () => {
+                loader.style.display = 'none';
+                alert("Gagal memproses stiker. Pastikan koneksi internet aktif.");
+            };
+        });
+
+        // Trigger pencet Enter di keyboard
+        input.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') btn.click();
+        });
+    </script>
+</body>
+</html>
